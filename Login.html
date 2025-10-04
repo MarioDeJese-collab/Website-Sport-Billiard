@@ -3,16 +3,23 @@
 <head>
   <meta charset="utf-8">
   <title>🔑 Login - Billiard</title>
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <h1>🔑 Masuk</h1>
-  <form id="loginForm">
-    <p>📧 Email: <br><input type="email" id="l-email" required></p>
-    <p>🔒 Password: <br><input type="password" id="l-password" required></p>
-    <p><button type="submit">🚪 Masuk</button></p>
-  </form>
-  <p>Belum punya akun? <a href="register.html">📝 Daftar</a></p>
-  <p><a href="index.html">⬅ Kembali</a></p>
+  <main class="container">
+    <h1>🔑 Masuk</h1>
+    <form id="loginForm" class="form-card">
+      <label>📧 Email:
+        <input type="email" id="l-email" required>
+      </label>
+      <label>🔒 Password:
+        <input type="password" id="l-password" required>
+      </label>
+      <button type="submit" class="btn">🚪 Masuk</button>
+    </form>
+    <p>Belum punya akun? <a href="register.html">📝 Daftar</a></p>
+    <p><a href="index.html">⬅ Kembali</a></p>
+  </main>
 
   <script>
     document.getElementById('loginForm').addEventListener('submit', function(e) {

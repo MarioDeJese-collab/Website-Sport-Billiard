@@ -3,12 +3,36 @@
 <head>
   <meta charset="utf-8">
   <title>📊 Dashboard - Billiard</title>
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <h1>📊 Dashboard</h1>
-  <p>Halo, <b id="username">Pengguna</b> 👋</p>
-  <p>Email: <span id="email">-</span></p>
-  <button id="logout">🚪 Logout</button>
+  <header>
+    <h1>📊 Dashboard</h1>
+  </header>
+
+  <main class="container">
+    <section class="profile">
+      <p>Halo, <b id="username">Pengguna</b> 👋</p>
+      <p>Email: <span id="email">-</span></p>
+      <button id="logout" class="btn danger">🚪 Logout</button>
+    </section>
+
+    <section class="data">
+      <h2>🎱 Data Pemain</h2>
+      <table id="pemainTable">
+        <thead><tr><th>Nama</th><th>Skor</th></tr></thead>
+        <tbody></tbody>
+      </table>
+      <button id="tambahPemain" class="btn">➕ Tambah Pemain</button>
+
+      <h2>🏆 Data Turnamen</h2>
+      <table id="turnamenTable">
+        <thead><tr><th>Nama Turnamen</th><th>Tanggal</th></tr></thead>
+        <tbody></tbody>
+      </table>
+      <button id="tambahTurnamen" class="btn">➕ Tambah Turnamen</button>
+    </section>
+  </main>
 
   <script>
     const session = JSON.parse(localStorage.getItem('session') || 'null');
@@ -24,6 +48,38 @@
       localStorage.removeItem('session');
       alert("👋 Anda telah logout.");
       window.location.href = "index.html";
+    });
+
+    // Contoh data CRUD sederhana
+    const pemain = JSON.parse(localStorage.getItem('pemain') || '[]');
+    const turnamen = JSON.parse(localStorage.getItem('turnamen') || '[]');
+    const pemainTable = document.querySelector('#pemainTable tbody');
+    const turnamenTable = document.querySelector('#turnamenTable tbody');
+
+    function renderData() {
+      pemainTable.innerHTML = pemain.map(p => `<tr><td>${p.nama}</td><td>${p.skor}</td></tr>`).join('');
+      turnamenTable.innerHTML = turnamen.map(t => `<tr><td>${t.nama}</td><td>${t.tanggal}</td></tr>`).join('');
+    }
+    renderData();
+
+    document.getElementById('tambahPemain').addEventListener('click', () => {
+      const nama = prompt("Nama pemain:");
+      const skor = prompt("Skor:");
+      if (nama && skor) {
+        pemain.push({ nama, skor });
+        localStorage.setItem('pemain', JSON.stringify(pemain));
+        renderData();
+      }
+    });
+
+    document.getElementById('tambahTurnamen').addEventListener('click', () => {
+      const nama = prompt("Nama turnamen:");
+      const tanggal = prompt("Tanggal turnamen (YYYY-MM-DD):");
+      if (nama && tanggal) {
+        turnamen.push({ nama, tanggal });
+        localStorage.setItem('turnamen', JSON.stringify(turnamen));
+        renderData();
+      }
     });
   </script>
 </body>
