@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <title>📊 Dashboard - Billiard</title>
+</head>
+<body>
+  <h1>📊 Dashboard</h1>
+  <p>Halo, <b id="username">Pengguna</b> 👋</p>
+  <p>Email: <span id="email">-</span></p>
+  <button id="logout">🚪 Logout</button>
+
+  <script>
+    const session = JSON.parse(localStorage.getItem('session') || 'null');
+    if (!session) {
+      alert("⚠️ Silakan login dulu!");
+      window.location.href = "login.html";
+    } else {
+      document.getElementById('username').textContent = session.username;
+      document.getElementById('email').textContent = session.email;
+    }
+
+    document.getElementById('logout').addEventListener('click', function() {
+      localStorage.removeItem('session');
+      alert("👋 Anda telah logout.");
+      window.location.href = "index.html";
+    });
+  </script>
+</body>
+</html>
